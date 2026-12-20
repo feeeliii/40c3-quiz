@@ -1,3 +1,16 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+#progress,
+#hint {
+  color: #666;
+  font-size: 0.9rem;
+}
+
 .answer {
   display: block;
   width: 100%;
@@ -7,10 +20,23 @@
   cursor: pointer;
 }
 
+.answer.selected {
+  background: #cce0ff;
+  outline: 2px solid #3366cc;
+}
+
 .answer.correct {
   background: #c8f7c5;
 }
 
 .answer.wrong {
   background: #f7c5c5;
+}
+
+#check-button,
+#next-button {
+  margin-top: 1rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  cursor: pointer;
 }

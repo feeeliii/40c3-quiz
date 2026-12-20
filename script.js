@@ -54,13 +54,18 @@ const feedbackEl = document.getElementById("feedback");
 const nextButton = document.getElementById("next-button");
 const resultBox = document.getElementById("result-box");
 const resultEl = document.getElementById("result");
+const resultMessageEl = document.getElementById("result-message");
+const signupForm = document.getElementById("signup-form");
+const emailInput = document.getElementById("email");
+const newsletterInput = document.getElementById("newsletter");
+const thanksBox = document.getElementById("thanks-box");
 
 let currentIndex = 0;
 let score = 0;
 
 function showQuestion() {
   const q = questions[currentIndex];
-
+showResult
   progressEl.textContent = `Frage ${currentIndex + 1} von ${questions.length}`;
   questionEl.textContent = q.question;
   hintEl.textContent = q.multiple ? "Mehrere Antworten möglich" : "";
@@ -122,6 +127,12 @@ function showResult() {
   questionBox.hidden = true;
   resultBox.hidden = false;
   resultEl.textContent = `Du hast ${score} von ${questions.length} Fragen richtig.`;
+
+  if (score === questions.length) {
+    resultMessageEl.textContent = "Wow, alles richtig! 🏆";
+  } else {
+    resultMessageEl.textContent = "Aber wir finden: Dabei sein zählt!";
+  }
 }
 
 
@@ -148,6 +159,23 @@ nextButton.addEventListener("click", () => {
   } else {
     showResult();
   }
+});
+
+
+
+signupForm.addEventListener("submit", (event) => {
+  event.preventDefault(); // verhindert, dass die Seite neu lädt
+
+  const formData = {
+    email: emailInput.value,
+    newsletter: newsletterInput.checked,
+  };
+
+  // Schritt 5: hier kommt das echte Senden hin
+  console.log("Würde senden:", formData);
+
+  resultBox.hidden = true;
+  thanksBox.hidden = false;
 });
 
 // ===== Start =====

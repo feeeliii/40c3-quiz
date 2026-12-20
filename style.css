@@ -1,6 +1,16 @@
-body {
-  font-family: system-ui, sans-serif;
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 1rem;
+.answer {
+  display: block;
+  width: 100%;
+  margin: 0.5rem 0;
+  padding: 0.75rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.answer.correct {
+  background: #c8f7c5;
+}
+
+.answer.wrong {
+  background: #f7c5c5;
 }

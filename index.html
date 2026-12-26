@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+    <link rel="stylesheet" href="style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>
@@ -30,35 +31,65 @@
         <p>Mach mit bei unserer Verlosung und gewinne ein FragDenStaat-Fanpaket!</p>
 
         <form id="signup-form">
-            <label for="email">E-Mail-Adresse</label>
+            <label for="email">E-Mail-Adresse (Pflichtfeld)</label>
             <input type="email" id="email" name="email" required>
 
+            <p class="terms-summary">
+                <strong>Kurzfassung der Teilnahmebedingungen:</strong>
+                Das Gewinnspiel läuft vom 27.12.2026 bis zum 30.12.2026
+                am Stand von FragDenStaat auf dem 40. Chaos Communication Congress in Hamburg.
+                Unter allen Teilnehmer:innen verlosen wir drei FragDenStaat-Fanpakete.
+                Wie viele Quizfragen du richtig beantwortest, hat auf deine Gewinnchance keinen Einfluss.
+                Die Teilnahme ist kostenlos und ab 18 Jahren möglich.
+                Mitarbeitende der Open Knowledge Foundation Deutschland e.V., Helfer:innen am Stand
+                und deren Angehörige dürfen nicht teilnehmen. Jede Person darf nur einmal teilnehmen.
+                Bei Mehrfachteilnahme wird die Person von der Verlosung ausgeschlossen.
+                Die Ziehung findet am [Datum] unter Ausschluss der Öffentlichkeit statt.
+                Die Gewinner:innen benachrichtigen wir per E-Mail. Deine Daten nutzen wir nur für die
+                Durchführung des Gewinnspiels. Wir geben sie nicht an Dritte weiter und veröffentlichen
+                die Gewinner:innen nicht. Eine Barauszahlung und ein Umtausch der Gewinne sind nicht möglich.
+                Die Teilnahme am Gewinnspiel ist nicht davon abhängig, dass du unseren Newsletter abonnierst.
+                Ergänzend gelten die ausführlichen
+                <a href="teilnahmebedingungen.html" target="_blank" rel="noopener">Teilnahmebedingungen</a>
+                und die
+                <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzhinweise zum Gewinnspiel</a>.
+            </p>
+
             <label class="checkbox">
-            <input type="checkbox" id="terms" required>
-            <span>
-                Ich habe die
-                <!-- TODO: echte URL der Teilnahmebedingungen eintragen -->
-                <a href="#" target="_blank" rel="noopener">Teilnahmebedingungen</a>
-                gelesen und akzeptiere sie.
-            </span>
+                <input type="checkbox" id="terms" required>
+                <span>
+                Ich bin mindestens 18 Jahre alt und akzeptiere die
+                <a href="teilnahmebedingungen.html" target="_blank" rel="noopener">Teilnahmebedingungen</a>.
+                Die
+                <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzhinweise zum Gewinnspiel</a>
+                habe ich zur Kenntnis genommen. (Pflichtfeld)
+                </span>
             </label>
 
             <label class="checkbox">
-            <input type="checkbox" id="newsletter">
-            <span>Ich möchte zusätzlich den FragDenStaat-Newsletter erhalten. (optional)</span>
+                <input type="checkbox" id="newsletter">
+                <span>
+                FragDenStaat (Open Knowledge Foundation Deutschland e.V.) darf meine E-Mail-Adresse verwenden,
+                um mir E-Mails mit Informationen zur Arbeit von FragDenStaat zu senden. Dazu zählen auch
+                thematische oder zielgruppenspezifische Newsletter. Meine Einwilligung ist freiwillig und
+                ich kann sie jederzeit widerrufen. Mehr dazu in der
+                <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>. (freiwillig)
+                </span>
             </label>
 
-            <button type="submit">Jetzt teilnehmen</button>
+            <button type="submit">Teilnehmen</button>
         </form>
         </section>
 
-<section id="thanks-box" hidden>
-  <h2>Fast geschafft!</h2>
-  <p>Wir haben dir eine E-Mail geschickt. Bitte bestätige deine Teilnahme über den Link darin.</p>
-</section>
-
-
-
+        <section id="thanks-box" hidden>
+        <h2>Fast geschafft!</h2>
+        <p>Wir haben dir eine E-Mail geschickt. Bitte bestätige deine Teilnahme über den Link darin.</p>
+        </section>
+        <footer class="site-footer">
+            <a href="teilnahmebedingungen.html" target="_blank" rel="noopener">Teilnahmebedingungen</a>
+            <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutz</a>
+            <a href="https://fragdenstaat.de/impressum/" target="_blank" rel="noopener">Impressum</a>
+        </footer>
 
     </main>
     <script src="script.js"></script>

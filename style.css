@@ -1,72 +1,185 @@
 body {
-  font-family: system-ui, sans-serif;
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 1rem;
+  margin: 0;
+  background: #2c3df7;
 }
 
-#progress,
-#hint {
-  color: #666;
+/* ===== Quiz ===== */
+#app {
+  /* Farben an einer Stelle, damit man sie leicht ändern kann */
+  --fds-blue: #2c3df7;
+  --white: #ffffff;
+  --text-dark: #1a1a2e;
+  --accent: #ffe14d;
+  --correct-bg: #c8f7c5;
+  --correct-border: #2e7d32;
+  --wrong-bg: #ffc9c9;
+  --wrong-border: #c62828;
+
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: var(--white);
+  background: var(--fds-blue);
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+#app h1,
+#app h2 {
+  line-height: 1.25;
+}
+
+#app a {
+  color: var(--white);
+}
+
+#app #progress,
+#app #hint {
+  opacity: 0.85;
   font-size: 0.9rem;
 }
 
-.answer {
+#app #feedback {
+  font-weight: bold;
+  min-height: 1.5em; /* verhindert Springen, wenn Text erscheint */
+}
+
+/* ===== Antwort-Buttons ===== */
+#app .answer {
   display: block;
   width: 100%;
-  margin: 0.5rem 0;
-  padding: 0.75rem;
-  font-size: 1rem;
+  margin: 0.6rem 0;
+  padding: 0.9rem 1rem;
+  font: inherit;
+  text-align: left;
+  color: var(--text-dark);
+  background: var(--white);
+  border: 3px solid transparent;
+  border-radius: 0.75rem;
   cursor: pointer;
 }
 
-.answer.selected {
-  background: #cce0ff;
-  outline: 2px solid #3366cc;
+#app .answer:hover:not(:disabled) {
+  border-color: var(--accent);
 }
 
-.answer.correct {
-  background: #c8f7c5;
+#app .answer:disabled {
+  cursor: default;
+  color: var(--text-dark);
 }
 
-.answer.wrong {
-  background: #f7c5c5;
+#app .answer.selected {
+  background: #dfe3ff;
+  border-color: var(--text-dark);
 }
 
-#check-button,
-#next-button {
+#app .answer.correct {
+  background: var(--correct-bg);
+  border-color: var(--correct-border);
+}
+
+#app .answer.wrong {
+  background: var(--wrong-bg);
+  border-color: var(--wrong-border);
+}
+
+#app .answer.correct::after {
+  content: " ✓";
+}
+
+#app .answer.wrong::after {
+  content: " ✗";
+}
+
+/* ===== Haupt-Buttons (Prüfen, Weiter, Teilnehmen) ===== */
+#app #check-button,
+#app #next-button,
+#app #signup-form button {
   margin-top: 1rem;
-  padding: 0.75rem 1.5rem;
-  font-size: 1rem;
+  padding: 0.8rem 1.6rem;
+  font: inherit;
+  font-weight: bold;
+  color: var(--text-dark);
+  background: var(--accent);
+  border: none;
+  border-radius: 999px; /* Pillenform */
   cursor: pointer;
 }
 
+/* Sichtbarer Fokus für Tastatur-Bedienung */
+#app button:focus-visible,
+#app input:focus-visible,
+#app a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
 
-#signup-form label {
+/* ===== Formular ===== */
+#app #signup-form label {
   display: block;
   margin: 1rem 0 0.25rem;
 }
 
-#email {
+#app #email {
   width: 100%;
   box-sizing: border-box;
-  padding: 0.75rem;
-  font-size: 1rem;
+  padding: 0.8rem;
+  font-size: 1rem; 
+  border: none;
+  border-radius: 0.5rem;
 }
 
-#signup-form .checkbox {
+#app #signup-form .checkbox {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.6rem;
   align-items: flex-start;
 }
 
-#signup-form .checkbox input {
-  margin-top: 0.2rem;
+#app #signup-form .checkbox input {
+  margin-top: 0.3rem;
+  accent-color: var(--accent);
+  width: 1.2rem;
+  height: 1.2rem;
+  flex-shrink: 0;
 }
 
-#signup-form button {
-  margin-top: 1.5rem;
-  padding: 0.75rem 1.5rem;
+/* ===== Footer ===== */
+#app .site-footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.85rem;
+}
+
+#app.legal h2 {
+  font-size: 1.2rem;
+  margin-top: 2rem;
+}
+
+#app.legal h3 {
   font-size: 1rem;
-  cursor: pointer;
+  margin-top: 1.5rem;
+}
+
+#app.legal p {
+  overflow-wrap: break-word; 
+}
+
+#app mark {
+  background: var(--accent);
+  color: var(--text-dark);
+}
+
+
+#app .terms-summary {
+  font-size: 0.8rem;
+  opacity: 0.9;
+  margin-top: 1.5rem;
+}
+
+#app #signup-form .checkbox span {
+  font-size: 0.9rem;
 }

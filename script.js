@@ -15,15 +15,16 @@ const NEWSLETTER_ENDPOINT =
 // multiple: true = Mehrfachauswahl
 
 const questions = [
-  {
-    question: "Wie viele Anfragen wurden über FragDenStaat seit der Gründung gestellt?",
-    answers: ["1.502", "389.465", "604.234"],
-    correct: [2],
-  },
+  
   {
     question: "Wann wurde FragDenStaat gegründet?",
     answers: ["2011", "2020", "2006"],
     correct: [0],
+  },
+  {
+    question: "Wie viele Anfragen wurden über FragDenStaat seit der Gründung gestellt?",
+    answers: ["1.502", "340.853", "604.234"],
+    correct: [1],
   },
   {
     question: "Wofür steht IFG?",
@@ -151,9 +152,6 @@ function showResult() {
   }
 }
 
-
-
-
 checkButton.addEventListener("click", () => {
   const buttons = answersEl.querySelectorAll(".answer");
   const selected = [];
@@ -203,10 +201,6 @@ async function sendSignup(email, wantsNewsletter) {
   }
 }
 
-
-
-
-
 signupForm.addEventListener("submit", async (event) => {
   event.preventDefault(); 
 
@@ -243,7 +237,7 @@ words.forEach((word, index) => {
 });
 
 // Button erscheint nach dem letzten Wort
-startButton.style.animationDelay = `${words.length * 0.25 + 0.2}s`;
+startButton.style.animationDelay = `${words.length * 0.3 + 0.2}s`;
 
 
 

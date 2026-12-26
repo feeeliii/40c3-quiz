@@ -1,12 +1,7 @@
-body {
-  margin: 0;
-  background: #2c3df7;
-}
-
 /* ===== Quiz ===== */
 #app {
   /* Farben an einer Stelle, damit man sie leicht ändern kann */
-  --fds-blue: #2c3df7;
+  --fds-blue: rgb(0, 71, 225);
   --white: #ffffff;
   --text-dark: #1a1a2e;
   --accent: #ffe14d;

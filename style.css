@@ -183,3 +183,13 @@ body {
 #app #signup-form .checkbox span {
   font-size: 0.9rem;
 }
+
+#app #form-error {
+  font-weight: bold;
+  color: var(--accent);
+}
+
+#app #signup-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

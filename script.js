@@ -1,3 +1,15 @@
+(() => {
+
+
+// ===== Einstellungen =====
+// Stefan? :)
+const NEWSLETTER_ENDPOINT =
+  "https://fragdenstaat.de/newsletter/update/40c3-quiz/subscribe-ajax/";
+
+
+
+
+
 // ===== Fragen =====
 // correct = Liste der richtigen Positionen (0 = erste Antwort)
 // multiple: true = Mehrfachauswahl
@@ -59,6 +71,8 @@ const signupForm = document.getElementById("signup-form");
 const emailInput = document.getElementById("email");
 const newsletterInput = document.getElementById("newsletter");
 const thanksBox = document.getElementById("thanks-box");
+const submitButton = document.getElementById("submit-button");
+const formErrorEl = document.getElementById("form-error");
 
 let currentIndex = 0;
 let score = 0;
@@ -162,21 +176,57 @@ nextButton.addEventListener("click", () => {
 });
 
 
+async function sendSignup(email, wantsNewsletter) {
+  const data = new URLSearchParams({
+    email: email,
+    test: "7", 
+    data: new URLSearchParams({
+      newsletter: wantsNewsletter ? "1" : "",
+      terms: "1", // Teilnahmebedingungen + Volljährigkeit bestätigt
+    }).toString(),
+  });
 
-signupForm.addEventListener("submit", (event) => {
-  event.preventDefault(); // verhindert, dass die Seite neu lädt
+  const response = await fetch(NEWSLETTER_ENDPOINT, {
+    method: "POST",
+    mode: "cors",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "x-requested-with": "XMLHttpRequest",
+    },
+    body: data,
+  });
 
-  const formData = {
-    email: emailInput.value,
-    newsletter: newsletterInput.checked,
-  };
+  if (!response.ok) {
+    throw new Error("Server antwortet mit Status " + response.status);
+  }
+}
 
-  // Schritt 5: hier kommt das echte Senden hin
-  console.log("Würde senden:", formData);
 
-  resultBox.hidden = true;
-  thanksBox.hidden = false;
+
+
+
+signupForm.addEventListener("submit", async (event) => {
+  event.preventDefault(); 
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Wird gesendet …";
+  formErrorEl.textContent = "";
+
+  try {
+    await sendSignup(emailInput.value, newsletterInput.checked);
+    resultBox.hidden = true;
+    thanksBox.hidden = false;
+  } catch (error) {
+    console.error(error);
+    formErrorEl.textContent =
+      "Das hat leider nicht geklappt. Bitte versuch es gleich nochml.";
+    submitButton.disabled = false;
+    submitButton.textContent = "Teilnehmen";
+  }
 });
 
 // ===== Start =====
 showQuestion();
+
+
+})();

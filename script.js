@@ -56,6 +56,8 @@ const questions = [
 
 
 
+const startBox = document.getElementById("start-box");
+const startButton = document.getElementById("start-button");
 const questionBox = document.getElementById("question-box");
 const progressEl = document.getElementById("progress");
 const questionEl = document.getElementById("question");
@@ -225,8 +227,34 @@ signupForm.addEventListener("submit", async (event) => {
   }
 });
 
+
+// ===== Start-Animation =====
+const startTitle = document.getElementById("start-title");
+const words = startTitle.textContent.split(" ");
+startTitle.textContent = "";
+
+words.forEach((word, index) => {
+  const span = document.createElement("span");
+  span.className = "word";
+  span.textContent = word;
+  span.style.animationDelay = `${index * 0.25}s`;
+  startTitle.appendChild(span);
+  startTitle.append(" ");
+});
+
+// Button erscheint nach dem letzten Wort
+startButton.style.animationDelay = `${words.length * 0.25 + 0.2}s`;
+
+
+
+
+
 // ===== Start =====
-showQuestion();
+startButton.addEventListener("click", () => {
+  startBox.hidden = true;
+  questionBox.hidden = false;
+  showQuestion();
+});
 
 
 })();
